@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Portfolio - Group 5 IPT 101</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin: 15px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .envelope-header {
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f8f9fa;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .envelope-flap {
+            display: none;
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            border: 1px dashed #2c3e50;
+        }
+        .envelope-btn {
+            background-color: #34495e;
+            font-weight: bold;
+        }
+        #htmlTagDefinitions {
+            display: none;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .tag-item {
+            margin-bottom: 10px;
+        }
+        .tag-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .team-member {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        .member-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            background-color: #ddd;
+            display: none;
+            margin-left: auto;
+            margin-right: auto;
+            object-fit: cover;
+        }
+        .member-details {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-header">
+        <h1>Portfolio</h1>
+        <button class="btn envelope-btn" onclick="toggleEnvelope()">open</button>
+        <div class="envelope-flap" id="envelopeContent">
+            IPT101<br>
+            GROUP 5 <br>
+            ACTIVITY <br>
+            BSIT 2-F<br>
+        </div>
+    </div>
+
+    <div class="section" id="about">
+        <h2>About Us</h2>
+        <p>By using basic HTML tags and working together, we’ve built a badic portfolio and truly reflects our group's dedication.</p>
+
+        <button class="btn" onclick="toggleTagDefinitions()"> OPEN</button>
+        <h6>click the open if you want to see the HTML Tag Definations</h6>
+
+        <div id="htmlTagDefinitions">
+            <h3>HTML Tag Definitions</h3>
+            <div class="tag-item">
+                <span class="tag-name">&lt;!DOCTYPE html&gt;</span> - Declares the document type and version of HTML being used (HTML5 in this case).
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;html&gt;</span> - The root element that wraps all content of an HTML document; requires a "lang" attribute to specify the page language.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;head&gt;</span> - Contains meta-information about the document (like charset, viewport settings) and links to external resources.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;meta&gt;</span> - Provides metadata such as character encoding, viewport configuration for responsive design.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;title&gt;</span> - Sets the title of the document, which appears in the browser tab.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;style&gt;</span> - Contains CSS code for styling HTML elements on the page.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;body&gt;</span> - Contains all the visible content of the HTML document (text, images, buttons, etc.).
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;div&gt;</span> - A block-level container used to group and organize other elements.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;</span> - Heading tags used to define hierarchical sections of text.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;button&gt;</span> - Creates an interactive button that can trigger actions when clicked.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;p&gt;</span> - Defines a paragraph of text; adds spacing before and after the content.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;img&gt;</span> - Embeds an image into the page; requires "src" and "alt" attributes.
+            </div>
+            <div class="tag-item">
+                <span class="tag-name">&lt;script&gt;</span> - Contains or links to JavaScript code for adding interactivity to the page.
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="team">
+        <h2>Our Team Members</h2>
+        <div class="team-container">
+            <div class="team-member">
+                <button class="btn" onclick="toggleMember(1)">click me</button>
+                <img src="images.jpeg" alt="Barquilla, Ydnyl" class="member-img" id="img1">
+                <div class="member-details" id="details1">
+                    <h3>Barquilla, Ydnyl</h3>
+                    <p>Male</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <button class="btn" onclick="toggleMember(2)">click me</button>
+                <img src="images4.jpeg" alt="Francisco, Carmela Antonette" class="member-img" id="img2">
+                <div class="member-details" id="details2">
+                    <h3>Francisco, Carmela Antonette</h3>
+                    <p>Female</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <button class="btn" onclick="toggleMember(3)">click me</button>
+                <img src="images3.jpeg" alt="Lampa, Mitch" class="member-img" id="img3">
+                <div class="member-details" id="details3">
+                    <h3>Lampa, Mitch</h3>
+                    <p>Male</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <button class="btn" onclick="toggleMember(4)">click me</button>
+                <img src="images2.jpeg" alt="Guinto, Kirby Wayne" class="member-img" id="img4">
+                <div class="member-details" id="details4">
+                    <h3>Guinto, Kirby Wayne</h3>
+                    <p>Male</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <button class="btn" onclick="toggleMember(5)">click me</button>
+                <img src="images1.jpeg" alt="Cabrera, Alex" class="member-img" id="img5">
+                <div class="member-details" id="details5">
+                    <h3>Cabrera, Alex</h3>
+                    <p>Male</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleEnvelope() {
+            const content = document.getElementById('envelopeContent');
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleTagDefinitions() {
+            const definitions = document.getElementById('htmlTagDefinitions');
+            definitions.style.display = definitions.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function toggleMember(id) {
+            const img = document.getElementById(`img${id}`);
+            const details = document.getElementById(`details${id}`);
+            
+            const isVisible = img.style.display === 'block';
+            img.style.display = isVisible ? 'none' : 'block';
+            details.style.display = isVisible ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
